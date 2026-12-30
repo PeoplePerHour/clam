@@ -29,7 +29,7 @@ RUN apt-get update && \
 # Make the start-script executable.
     chmod +x /opt/start_clamav.sh && \
 
-# Make clam and fresh to be run on forground so that supervisor take care of the rest
+# Make clam and fresh to be run in foreground so that supervisor takes care of the rest
     sed -i 's/^Foreground false/Foreground true/g' /etc/clamav/clamd.conf && \
     sed -i 's/^Foreground false/Foreground true/g' /etc/clamav/freshclam.conf && \
 
@@ -40,7 +40,7 @@ RUN apt-get update && \
     sed -i 's/^CommandReadTimeout 5/CommandReadTimeout 30/g' /etc/clamav/clamd.conf && \
     sed -i 's/^SendBufTimeout 200/SendBufTimeout 300/g' /etc/clamav/clamd.conf && \
 
-# Make clam listen to remote socker and not unix socket
+# Make clam listen to remote socket and not unix socket
    sed -i 's/^LocalSocket \/var\/run\/clamav\/clamd.ctl//g' /etc/clamav/clamd.conf && \
    echo "TCPSocket 3310 " >> /etc/clamav/clamd.conf && \
 
